@@ -1,0 +1,34 @@
+/* 首页阅读细节：保留原有暗色首屏与浅紫白渐变。 */
+.home-page .hero-caption {
+  color: #41394c;
+  font-size: 10px;
+  font-weight: 500;
+}
+.home-page .timeline-section .text-link {
+  color: #84383e;
+}
+.home-page .timeline-section .text-link:hover {
+  color: #60242a;
+}
+.home-page .timeline-section a:focus-visible,
+.home-page .site-footer a:focus-visible {
+  outline-color: #84383e;
+}
+.home-page .timeline-grid p {
+  color: #625a6a;
+  font-size: 12px;
+}
+.home-page .feature-panel > p:not(.eyebrow):not(.feature-name) {
+  color: #514b59;
+  font-size: 14px;
+  line-height: 2;
+}
+.home-page .feature-panel > p:not(.eyebrow):not(.feature-name) + p {
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .home-page .hero-caption {
+    font-size: 9px;
+    letter-spacing: .04em;
+  }
+}
