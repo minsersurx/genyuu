@@ -365,6 +365,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   .site-header { padding-inline: 18px; }
   .brand { gap: 9px; }
   .brand img { width: 34px; height: 34px; }
+  .site-footer .brand-footer { min-width: 0; flex: 1 1 100%; }
+  .site-footer .brand-footer .brand-copy { min-width: 0; }
   .header-seal { display: none; }
   .hero { min-height: max(680px, 92svh); align-items: center; }
   .hero-backdrop { background-position: center, center, 61% center; }
@@ -583,6 +585,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .event-card:focus-within { outline: 2px solid var(--gold); outline-offset: 4px; }
 .faction-card { box-shadow: 0 8px 24px rgba(32,28,22,.045); }
 .character-card { box-shadow: 0 8px 24px rgba(32,28,22,.055); }
+.character-card img { border-radius: 12px; }
+.feature-ruler .feature-image { border-radius: 16px; }
 .law-num { border-radius: 14px; }
 .notice-box { border-radius: 0 14px 14px 0; }
 .feature { overflow: hidden; border-radius: 24px; box-shadow: 0 22px 58px rgba(23,22,19,.13); }
