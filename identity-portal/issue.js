@@ -14,7 +14,6 @@
     visa: {title:'入境签注', description:'生成带玄都景观与入境记录的专页。'},
     residence: {title:'长居许可', description:'生成长期居留许可正反两面。'},
     register: {title:'居所登记', description:'生成带云纹边饰的居所登记页。'},
-    permit: {title:'学业／事务凭照', description:'生成学业与事务凭照正反两面。'}
   };
 
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -33,7 +32,7 @@
   }
   const field = (label, value) => `<div class="doc-field"><span class="doc-label">${escapeHtml(label)}</span><strong class="doc-value">${escapeHtml(value || '—')}</strong></div>`;
   const logo = () => '<span class="mini-crest"><img src="assets/logo-white.svg" alt=""></span>';
-  const seal = (className = '') => `<img class="${className}" src="assets/imperial-seal-red.png" alt="玄幽帝国朱印">`;
+  const seal = (className = '') => `<img class="${className}" src="assets/imperial-seal-red.png" alt="民籍与出入境署朱印">`;
   const serialField = (serial) => field('文牒编号 / DOCUMENT NO.', serial);
   const commonFields = (data) => [
     field('姓名 / FULL NAME', text(data, 'name')),
@@ -62,24 +61,24 @@
     : `<div class="${escapeHtml(className)} portrait-placeholder" role="img" aria-label="未选择角色肖像">角色肖像</div>`;
 
   function identityPages(data, serial, photoUrl) {
-    const front = page('document-page-1', 'id-card-page', '玄幽帝国民籍身份证正面', `
+    const front = page('document-page-1', 'id-card-page', '民籍身份证正面', `
       <div class="id-card-frame" aria-hidden="true"></div>
       <div class="id-card-content">
-        <header class="id-card-head">${logo()}<div class="id-head-copy"><small>GENYUU EMPIRE · CIVIL REGISTER</small><h2>玄幽帝国民籍身份证</h2><span class="english-title">RESIDENT IDENTITY CARD</span></div></header>
+        <header class="id-card-head">${logo()}<div class="id-head-copy"><small>GENYUU EMPIRE · CIVIL REGISTER</small><h2>玄幽帝国民籍身份证</h2><span class="english-title">IDENTITY CARD</span></div></header>
         <div class="id-card-body"><div class="id-fields">${commonFields(data)}</div><div class="id-photo-seal-stack"><div class="id-photo-frame">${portraitMarkup(photoUrl,'id-portrait-image')}</div><div class="id-seal-panel">${seal()}<span>玄幽帝国</span><span>神魔同辉</span></div></div></div>
         <footer class="id-card-footer"><strong>${escapeHtml(serial)}</strong><span>玄幽帝国民籍与出入境署</span><span>天统七年</span></footer>
       </div>`);
-    const back = page('document-page-2', 'id-card-page id-card-back', '玄幽帝国民籍身份证背面', `
+    const back = page('document-page-2', 'id-card-page id-card-back', '民籍身份证背面', `
       <div class="id-card-frame" aria-hidden="true"></div><div class="back-ornament" aria-hidden="true"></div>
       ${seal('back-seal')}
-      <div class="back-copy"><h2>民籍登记机关</h2><p>本卡记载玄幽帝国民籍与居所名册所载身份。</p><p>持有人：${escapeHtml(text(data, 'name'))}　所居地区：${escapeHtml(text(data, 'region'))}</p><div class="back-meta"><span>签发机关：玄幽帝国民籍与出入境署</span><span>天统七年 · ${escapeHtml(serial)}</span></div></div>`);
+      <div class="back-copy"><h2>民籍登记机关</h2><p>本卡记载持有人在玄幽帝国民籍与居所名册中的身份。</p><p>持有人：${escapeHtml(text(data, 'name'))}　所居地区：${escapeHtml(text(data, 'region'))}</p><div class="back-meta"><span>签发机关：玄幽帝国民籍与出入境署</span><span>天统七年 · ${escapeHtml(serial)}</span></div></div>`);
     return [{title:'身份证 · 正面', html:front}, {title:'身份证 · 背面', html:back}];
   }
 
   function passportCover() {
-    return page('document-page-1', 'passport-page passport-cover', '玄幽帝国护照封面', `
+    return page('document-page-1', 'passport-page passport-cover', '护照封面', `
       <div class="cover-clouds" aria-hidden="true"></div><div class="cover-content"><span class="cover-kicker">GENYUU EMPIRE</span>
-        <div class="cover-emblem"><img src="assets/logo-white.svg" alt="玄幽帝国徽记"></div>
+        <div class="cover-emblem"><img src="assets/logo-white.svg" alt="民籍与出入境署徽记"></div>
         <h2 class="cover-title-cn">玄幽帝国</h2><div class="cover-title-en">PASSPORT</div><div class="cover-subtitle">护照 · 旅行文牒</div>
         <div class="cover-bottom">神魔同辉 · 玄幽永存</div>
       </div>`);
@@ -101,7 +100,7 @@
       <div class="folio-wash" aria-hidden="true"></div><div class="passport-data-content">
         <header class="passport-head"><div><small>GENYUU EMPIRE · PASSPORT</small><h2>个人资料</h2></div><span class="page-no">IDENTITY · 01</span></header>
         <div class="passport-data-layout"><div class="passport-fields">${fields}</div><div class="passport-emblem">${portraitMarkup(photoUrl,'passport-portrait')}<div class="passport-seal">${seal()}</div><span>玄幽帝国<br>民籍与出入境署</span></div></div>
-        <p class="passport-note">持此文牒者，行旅顺遂。姓名与所记身份，依玄幽帝国民籍登记载明。</p>
+        <p class="passport-note">持此文牒者，行旅顺遂。姓名与所记身份，依玄幽帝国民籍与居所名册载明。</p>
         <footer class="passport-foot"><span>签发纪年 · 天统七年</span><span>PAGE 01</span></footer>
       </div>`);
   }
@@ -121,14 +120,14 @@
   function residencePages(data, serial) {
     const fields = [
       field('姓名 / FULL NAME', text(data, 'name')),
-      field('身份类别 / STATUS', text(data, 'status')),
+      field('身份类别 / STATUS', '已获准长期居留者'),
       field('居住地区 / RESIDENCE', text(data, 'region')),
       field('有效期限 / VALIDITY', text(data, 'duration')),
       serialField(serial),
       field('签发纪年 / YEAR', '天统七年')
     ].join('');
-    const front = page('document-page-1', 'permit-card-page', '玄幽帝国长居许可正面', `<div class="permit-card-content"><header class="permit-card-header">${logo()}<div><small>GENYUU EMPIRE · RESIDENCE</small><h2>长居许可</h2></div></header><div class="permit-card-fields">${fields}</div><footer class="permit-card-footer"><span>玄幽帝国民籍与出入境署</span><span>RESIDENCE PERMIT</span>${seal()}</footer></div>`);
-    const back = page('document-page-2', 'permit-card-page', '玄幽帝国长居许可背面', `<div class="permit-card-content"><header class="permit-card-header">${logo()}<div><small>GENYUU EMPIRE · RESIDENT RECORD</small><h2>居留登记</h2></div></header><div class="permit-card-fields">${field('持有人 / HOLDER', text(data, 'name'))}${field('所居地区 / REGION', text(data, 'region'))}${field('登记身份 / STATUS', text(data, 'status'))}${field('补充事由 / NOTE', text(data, 'note'))}${field('记录机关 / OFFICE', '玄幽帝国民籍与出入境署')}${field('记载纪年 / YEAR', '天统七年')}</div><footer class="permit-card-footer"><span>${escapeHtml(serial)}</span><span>神魔同辉 · 玄幽永存</span>${seal()}</footer></div>`);
+    const front = page('document-page-1', 'permit-card-page', '长居许可正面', `<div class="permit-card-content"><header class="permit-card-header">${logo()}<div><small>GENYUU EMPIRE · RESIDENCE</small><h2>长居许可</h2></div></header><div class="permit-card-fields">${fields}</div><footer class="permit-card-footer"><span>民籍与出入境署</span><span>RESIDENCE PERMIT</span>${seal()}</footer></div>`);
+    const back = page('document-page-2', 'permit-card-page', '长居许可背面', `<div class="permit-card-content"><header class="permit-card-header">${logo()}<div><small>GENYUU EMPIRE · RESIDENT RECORD</small><h2>居留登记</h2></div></header><div class="permit-card-fields">${field('持有人 / HOLDER', text(data, 'name'))}${field('所居地区 / REGION', text(data, 'region'))}${field('登记身份 / STATUS', '已获准长期居留者')}${field('补充事由 / NOTE', text(data, 'note'))}${field('记录机关 / OFFICE', '玄幽帝国民籍与出入境署')}${field('记载纪年 / YEAR', '天统七年')}</div><footer class="permit-card-footer"><span>${escapeHtml(serial)}</span><span>神魔同辉 · 玄幽永存</span>${seal()}</footer></div>`);
     return [{title:'长居许可 · 正面', html:front}, {title:'长居许可 · 背面', html:back}];
   }
   function folioPage(data, serial, title, english, extraFields) {
@@ -144,20 +143,6 @@
     const html = page('document-page-1', 'passport-page folio-certificate', title, `<div class="folio-wash" aria-hidden="true"></div><div class="folio-certificate-content"><header class="folio-title"><small>GENYUU EMPIRE · CIVIL REGISTER</small><h2>${escapeHtml(title)}</h2><small>${escapeHtml(english)}</small></header><div class="folio-fields">${fields}</div><div class="folio-stamp-row">${seal()}<p>玄幽帝国民籍与出入境署<br>天统七年 · ${escapeHtml(text(data, 'region'))}</p></div><footer class="folio-footer"><span>${escapeHtml(serial)}</span><span>神魔同辉 · 玄幽永存</span></footer></div>`);
     return [{title, html}];
   }
-  function permitPages(data, serial) {
-    const purpose = text(data, 'purpose', text(data, 'note'));
-    const fields = [
-      field('姓名 / NAME', text(data, 'name')),
-      field('身份类别 / STATUS', text(data, 'status')),
-      field('事务类别 / PURPOSE', purpose),
-      field('办理地区 / REGION', text(data, 'region')),
-      field('有效期限 / PERIOD', text(data, 'duration')),
-      serialField(serial)
-    ].join('');
-    const front = page('document-page-1', 'permit-card-page', '玄幽帝国学业事务凭照正面', `<div class="permit-card-content"><header class="permit-card-header">${logo()}<div><small>GENYUU EMPIRE · STUDY & AFFAIRS</small><h2>学业／事务凭照</h2></div></header><div class="permit-card-fields">${fields}</div><footer class="permit-card-footer"><span>玄幽帝国民籍与出入境署</span><span>天统七年</span>${seal()}</footer></div>`);
-    const back = page('document-page-2', 'permit-card-page', '玄幽帝国学业事务凭照背面', `<div class="permit-card-content"><header class="permit-card-header">${logo()}<div><small>GENYUU EMPIRE · RECORD</small><h2>事项登记</h2></div></header><div class="permit-card-fields">${field('持有人 / HOLDER', text(data, 'name'))}${field('申请事由 / PURPOSE', purpose)}${field('所办地区 / REGION', text(data, 'region'))}${field('出生地 / PLACE OF BIRTH', text(data, 'birthPlace'))}${field('签发机关 / OFFICE', '玄幽帝国民籍与出入境署')}${field('凭照编号 / RECORD NO.', serial)}</div><footer class="permit-card-footer"><span>天统七年 · 玄幽帝国</span><span>学业与事务往来</span>${seal()}</footer></div>`);
-    return [{title:'学业／事务凭照 · 正面', html:front}, {title:'学业／事务凭照 · 背面', html:back}];
-  }
   function buildPages(type, data, serial, photoUrl) {
     if (type === 'identity') return identityPages(data, serial, photoUrl);
     if (type === 'passport') return [
@@ -169,21 +154,36 @@
     if (type === 'visa') return visaStandalone(data, serial);
     if (type === 'residence') return residencePages(data, serial);
     if (type === 'register') return folioPage(data, serial, '居所登记簿', 'RESIDENCE REGISTRY', [field('登记事由 / PURPOSE', text(data, 'note'))]);
-    if (type === 'permit') return permitPages(data, serial);
     return identityPages(data, serial);
+  }
+  const eligibleTypes = {
+    '帝国籍成员': ['identity', 'passport', 'register'],
+    '外来访客': ['visa', 'residence'],
+    '已获准长期居留者': ['residence', 'register'],
+    '长期居留申请人': ['residence']
+  };
+  const statusSelect = document.getElementById('applicant-status');
+  const typeOptions = [...typeSelect.options];
+  function syncDocumentTypes(preferredType) {
+    const allowed = eligibleTypes[statusSelect.value] || [];
+    typeOptions.forEach((option) => { option.hidden = !allowed.includes(option.value); option.disabled = !allowed.includes(option.value); });
+    const next = preferredType && allowed.includes(preferredType) ? preferredType : (allowed[0] || '');
+    typeSelect.value = next;
+    typeSelect.disabled = !allowed.length;
   }
   function toggleConditionalFields() {
     const type = typeSelect.value;
     document.querySelectorAll('.conditional').forEach((block) => {
-      block.hidden = !(block.dataset.for || '').split(/\s+/).includes(type);
+      const visible = (block.dataset.for || '').split(/\s+/).includes(type);
+      block.hidden = !visible;
+      block.querySelectorAll('input,select,textarea').forEach((control) => { control.disabled = !visible; });
     });
-    if (photoInput?.closest('.conditional')?.hidden) {
-      photoInput.value = '';
-    }
+    if (photoInput?.closest('.conditional')?.hidden) photoInput.value = '';
     note.textContent = docs[type]?.description || '';
     const purposeLabel = document.getElementById('purpose-label');
     if (purposeLabel) purposeLabel.textContent = type === 'passport' ? '护照行旅事由' : '到访事由';
   }
+  function syncForStatus(preferredType) { syncDocumentTypes(preferredType); toggleConditionalFields(); }
   function pagePanel(item, index) {
     const pageId = `document-page-${index + 1}`;
     const pageHtml = item.html.replace(/id="document-page-\d+"/, `id="${pageId}"`);
@@ -192,7 +192,7 @@
   function clearOutput() {
     releasePortrait();
     form.reset();
-    toggleConditionalFields();
+    syncForStatus();
     result.replaceChildren();
     result.hidden = true;
     empty.hidden = false;
@@ -240,9 +240,14 @@
     }
   }
 
+  statusSelect.addEventListener('change', () => syncForStatus());
   typeSelect.addEventListener('change', toggleConditionalFields);
   window.addEventListener('pagehide', releasePortrait);
-  toggleConditionalFields();
+  const requestedParams = new URLSearchParams(window.location.search);
+  const requestedStatus = requestedParams.get('status');
+  const requestedType = requestedParams.get('type');
+  if (requestedStatus && eligibleTypes[requestedStatus]) statusSelect.value = requestedStatus;
+  syncForStatus(requestedType);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -250,6 +255,8 @@
       const data = new FormData(form);
       const type = String(data.get('documentType') || 'identity');
       const documentTypeInfo = docs[type] || docs.identity;
+      const allowed = eligibleTypes[String(data.get('status') || '')] || [];
+      if (!allowed.includes(type)) throw new Error('所选身份不适用该文书，请重新选择身份或文书类型。');
       const photoUrl = ['identity','passport'].includes(type) ? createPortrait(data.get('photo')) : (releasePortrait(), null);
       const serial = secureSerial();
       const pages = buildPages(type, data, serial, photoUrl);

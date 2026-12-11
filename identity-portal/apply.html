@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#17191a">
   <title>文书申请 · 玄幽帝国民籍与出入境署</title>
-  <meta name="description" content="玄幽帝国民籍、护照、签注、居留、居所与学业事务文书的本机申请与图像签发。">
+  <meta name="description" content="玄幽帝国民籍、护照、签注、居留与居所文书的本机申请与图像签发。">
   <link rel="icon" type="image/svg+xml" href="assets/logo-white.svg">
   <link rel="canonical" href="https://registry.genyuu.com/apply.html">
   <link rel="preload" href="assets/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,24 +22,24 @@
     <span class="era-mark"><i></i>天统纪元</span>
   </header>
   <main id="main">
-    <section class="subhero"><div class="subhero-backdrop" style="background-image:linear-gradient(90deg,rgba(16,18,19,.96),rgba(16,18,19,.69)),url('assets/gateway.webp')"></div><div class="wrap subhero-copy"><p class="eyebrow">玄幽帝国民籍与出入境署 · 文书申请台</p><h1>名籍与行旅，<em>有章可循。</em></h1><p>选择文书类别，填写角色资料，即时生成具有统一紫金纹饰的文书图像。护照按旅行册比例制作，并附玄都、云岭等地的签注景观页。</p><div class="crumb"><a href="index.html">门户首页</a><span>/</span><span>文书申请</span></div></div></section>
+    <section class="subhero"><div class="subhero-backdrop" style="background-image:linear-gradient(90deg,rgba(16,18,19,.96),rgba(16,18,19,.69)),url('assets/gateway.webp')"></div><div class="wrap subhero-copy"><p class="eyebrow">玄幽帝国民籍与出入境署 · 文书申请台</p><h1>名籍与行旅，<em>有章可循。</em></h1><p>先选择申请者身份，再选择适用文书类别，填写角色资料，即时生成统一紫金纹饰的文书图像。护照按旅行册比例制作，并附玄都、云岭等地的签注景观页。</p><div class="crumb"><a href="index.html">门户首页</a><span>/</span><span>文书申请</span></div></div></section>
     <div class="wrap notice-panel privacy-notice"><span class="notice-icon">本</span><div><strong>本机填写 · 即时出图</strong><p>资料仅由当前浏览器临时处理，不上传、不写入数据库；刷新、关闭或重置页面后即清除。文书图像仅下载到本机或由浏览器打印。请填写玄幽帝国世界观角色资料，不要提交真人个人信息。</p></div></div>
     <section class="application-layout wrap" id="application-form">
       <div class="form-column">
         <div class="form-heading"><p class="eyebrow eyebrow-dark">第一卷 · 选择文书</p><h2>申请资料</h2><p>按角色设定填写；非必填内容可以留空。</p></div>
         <form id="document-form" autocomplete="off">
-          <label class="field"><span>文书类型 <b>*</b></span><select id="documentType" name="documentType" required><option value="identity">民籍身份证</option><option value="passport">护照／旅行文牒</option><option value="visa">入境签注</option><option value="residence">长居许可</option><option value="register">居所登记</option><option value="permit">学业／事务凭照</option></select><small id="type-note" class="field-note"></small></label>
+          <label class="field"><span>申请者身份 <b>*</b></span><select name="status" id="applicant-status" required><option value="帝国籍成员">帝国籍成员</option><option value="外来访客">外来访客</option><option value="已获准长期居留者">已获准长期居留者</option><option value="长期居留申请人">长期居留申请人</option></select><small>身份决定可申请的文书范围。</small></label>
+          <label class="field"><span>文书类型 <b>*</b></span><select id="documentType" name="documentType" required><option value="identity">民籍身份证</option><option value="passport">护照／旅行文牒</option><option value="visa">入境签注</option><option value="residence">长居许可</option><option value="register">居所登记</option></select><small id="type-note" class="field-note"></small></label>
           <div class="form-grid">
-            <label class="field"><span>姓名 <b>*</b></span><input name="name" id="applicant-name" maxlength="40" placeholder="例如：幽汐" required><small>使用玄幽帝国角色姓名。</small></label>
-            <label class="field"><span>身份类别 <b>*</b></span><select name="status" id="applicant-status" required><option value="帝国籍成员">帝国籍成员</option><option value="外来访客">外来访客</option><option value="求学者">求学者</option><option value="长期居留者">长期居留者</option></select></label>
+            <label class="field"><span>姓名 <b>*</b></span><input name="name" id="applicant-name" maxlength="40" placeholder="例如：角色姓名" required><small>使用玄幽帝国角色姓名。</small></label>
             <label class="field"><span>性别（可选）</span><select name="gender" id="applicant-gender"><option value="">不载明</option><option value="男">男</option><option value="女">女</option></select></label>
             <label class="field"><span>出生纪日（可选）</span><input name="birthDate" id="applicant-birth-date" type="date"><small>可以留空。</small></label>
             <label class="field"><span>出生地（可选）</span><input name="birthPlace" maxlength="48" placeholder="例如：玄都"></label>
             <label class="field"><span>所在或到访地区</span><input name="region" id="applicant-region" maxlength="48" placeholder="例如：玄都、云岭"></label>
           </div>
           <label class="field conditional" data-for="identity passport"><span>角色肖像（可选）</span><input id="applicant-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small>仅用于身份证与护照资料页；支持 JPG、PNG、WebP，最大 4 MB。图片只在本机浏览器临时处理。</small></label>
-          <div class="field conditional" data-for="passport visa"><label for="purpose"><span id="purpose-label">行旅／到访事由</span></label><select id="purpose" name="purpose"><option value="游历访学">游历访学</option><option value="探访亲友">探访亲友</option><option value="求学交流">求学交流</option><option value="商贸往来">商贸往来</option><option value="短期过境">短期过境</option></select></div>
-          <div class="field conditional" data-for="visa residence permit"><label for="duration"><span>设定期限</span></label><select name="duration" id="duration"><option value="三十日">三十日</option><option value="九十日">九十日</option><option value="一百八十日">一百八十日</option><option value="一年">一年</option><option value="长期记载">长期记载</option></select></div>
+          <div class="field conditional" data-for="passport visa"><label for="purpose"><span id="purpose-label">行旅／到访事由</span></label><select id="purpose" name="purpose"><option value="游历探访">游历探访</option><option value="探访亲友">探访亲友</option><option value="文化交流">文化交流</option><option value="商贸往来">商贸往来</option><option value="短期过境">短期过境</option></select></div>
+          <div class="field conditional" data-for="visa residence"><label for="duration"><span>设定期限</span></label><select name="duration" id="duration"><option value="三十日">三十日</option><option value="九十日">九十日</option><option value="一百八十日">一百八十日</option><option value="一年">一年</option><option value="长期记载">长期记载</option></select></div>
           <label class="field"><span>补充事由（可选）</span><textarea name="note" rows="3" maxlength="180" placeholder="不超过 180 字。"></textarea></label>
           <label class="consent"><input id="fiction-confirm" type="checkbox" required><span>我确认所填资料用于玄幽帝国角色设定；我知悉申请资料仅在本机浏览器临时处理。</span></label>
           <button class="button button-ink submit-button" type="submit">生成文书图像 <span>→</span></button>
@@ -52,9 +52,9 @@
         <div class="privacy-card"><span class="privacy-mark">本机</span><div><strong>数据只在当前页面处理</strong><p>不调用上传接口、不使用 Cookie 或本地存储。按“清除资料”可立即重置表单与预览。</p></div></div>
       </aside>
     </section>
-    <section class="section wrap steps-section"><div class="section-heading"><div><p class="eyebrow eyebrow-dark">文书次第 · 三步完成</p><h2>即时签发，<em>逐页保存。</em></h2></div></div><div class="steps-grid"><article><span>壹</span><h3>选定文书</h3><p>身份、旅行、入境、长居、居所或事务凭照。</p></article><article><span>贰</span><h3>填写角色资料</h3><p>只填写本次文书需要的设定内容。</p></article><article><span>叁</span><h3>下载或打印</h3><p>各页分别导出为 PNG，也可打印／另存为 PDF。</p></article></div></section>
+    <section class="section wrap steps-section"><div class="section-heading"><div><p class="eyebrow eyebrow-dark">文书次第 · 三步完成</p><h2>即时签发，<em>逐页保存。</em></h2></div></div><div class="steps-grid"><article><span>壹</span><h3>选定文书</h3><p>身份证、护照、入境签注、长居许可或居所登记。</p></article><article><span>贰</span><h3>填写角色资料</h3><p>只填写本次文书需要的设定内容。</p></article><article><span>叁</span><h3>下载或打印</h3><p>各页分别导出为 PNG，也可打印／另存为 PDF。</p></article></div></section>
   </main>
   <footer class="site-footer"><div class="wrap footer-main"><a class="brand" href="index.html"><img src="assets/logo-white.svg" alt="" width="38" height="38"><span><strong>玄幽帝国</strong><small>民籍与出入境署 · 天统纪元</small></span></a><p>存文书之式，明典章之序。<br><small>神魔同辉，玄幽永存。</small></p><nav><a href="index.html">门户首页</a><a href="https://laws.genyuu.com/">帝国法律总典 ↗</a></nav></div><div class="footer-bottom wrap"><span>© 玄幽帝国 · 天统纪元</span><span>神魔同辉，玄幽永存</span></div></footer>
-  <script src="portal.js" defer></script><script src="assets/html2canvas.min.js" defer></script><script src="issue.js" defer></script>
+  <script src="portal.js" defer></script><script src="assets/html2canvas.min.js" defer></script><script src="issue.js?v=20261212" defer></script>
 </body>
 </html>
