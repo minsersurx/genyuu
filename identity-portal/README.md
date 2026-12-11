@@ -1,6 +1,6 @@
 # 玄幽帝国民籍与出入境署
 
-这是可独立部署的静态站点，Cloudflare Pages 根目录为 `identity-portal`；登记门户域名为 `registry.genyuu.com`，项目与 DNS 由协调端审阅后配置。
+这是独立的静态办证门户，Cloudflare Pages 项目名为 `registry`，从 GitHub 仓库 `minsersurx/genyuu` 的 `main` 分支部署，根目录为 `identity-portal`，域名为 `registry.genyuu.com`。
 
 首页 `index.html` 介绍六类文书；申请页 `apply.html` 提供民籍身份证、护照／旅行文牒、入境签注、长居许可、居所登记、学业／事务凭照六种办理表单。`issue.js` 在当前浏览器内生成版式与安全随机序号；`document-art.css` 负责证件图像和本机打印；`assets/html2canvas.min.js` 在浏览器内将每一面导出为 PNG。
 
