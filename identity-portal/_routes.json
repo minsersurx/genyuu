@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/apply",
+    "/apply.html",
+    "/issue.js",
+    "/portal.js",
+    "/portal.css",
+    "/document-art.css",
+    "/assets/*"
+  ],
+  "exclude": []
+}
