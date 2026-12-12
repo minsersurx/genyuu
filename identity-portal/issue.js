@@ -9,8 +9,8 @@
   const photoInput = document.getElementById('applicant-photo');
   let photoObjectUrl = null;
   const docs = {
-    identity: {title:'民籍身份证', description:'生成紫金云纹身份证正反两面。'},
-    passport: {title:'护照／旅行文牒', description:'生成旅行册封面、个人资料页和两张玄幽景观签注页。'},
+    identity: {title:'民籍身份证', description:'生成参照云纹样式的身份证正反两面。'},
+    passport: {title:'护照／旅行文牒', description:'生成紫底金字封面、个人资料页、两张景观签注页及配套封底。'},
     visa: {title:'入境签注', description:'生成带玄都景观与入境记录的专页。'},
     residence: {title:'长居许可', description:'生成长期居留许可正反两面。'},
     register: {title:'居所登记', description:'生成带云纹边饰的居所登记页。'},
@@ -23,6 +23,11 @@
     const date = new Date(`${value}T00:00:00`);
     return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('zh-CN', {year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
   };
+  const identityCardDate = (value) => {
+    if (!value) return '—';
+    const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    return parts ? `${parts[1]}年${Number(parts[2])}月${Number(parts[3])}日` : value;
+  };
   function secureSerial() {
     if (!globalThis.crypto || typeof globalThis.crypto.getRandomValues !== 'function') {
       throw new Error('当前浏览器没有安全随机源，文书未签发。请使用现代浏览器并通过 HTTPS 或 localhost 打开。');
@@ -30,7 +35,12 @@
     const bytes = globalThis.crypto.getRandomValues(new Uint8Array(5));
     return `玄籍·${Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
   }
+  const identityNumber = (serial) => {
+    const hex = String(serial).split('·').pop() || '0';
+    return `GENYUU${(BigInt(`0x${hex}`) % 100000000000n).toString().padStart(11, '0')}`;
+  };
   const field = (label, value) => `<div class="doc-field"><span class="doc-label">${escapeHtml(label)}</span><strong class="doc-value">${escapeHtml(value || '—')}</strong></div>`;
+  const identityCardField = (label, value, className = '') => `<div class="id-card-field ${className}"><span>${escapeHtml(label)}：</span><strong>${escapeHtml(value || '—')}</strong></div>`;
   const logo = () => '<span class="mini-crest"><img src="assets/logo-white.svg" alt=""></span>';
   const seal = (className = '') => `<img class="${className}" src="assets/imperial-seal-red.png" alt="民籍与出入境署朱印">`;
   const serialField = (serial) => field('文牒编号 / DOCUMENT NO.', serial);
@@ -58,30 +68,43 @@
   }
   const portraitMarkup = (url, className) => url
     ? `<img class="${escapeHtml(className)}" src="${escapeHtml(url)}" alt="角色肖像">`
-    : `<div class="${escapeHtml(className)} portrait-placeholder" role="img" aria-label="未选择角色肖像">角色肖像</div>`;
+    : className === 'id-portrait-image'
+      ? `<div class="${escapeHtml(className)} portrait-placeholder" role="img" aria-label="未选择角色肖像">本人太帅<br>不宜展示</div>`
+      : `<div class="${escapeHtml(className)} portrait-placeholder" role="img" aria-label="未选择角色肖像">角色肖像</div>`;
 
   function identityPages(data, serial, photoUrl) {
     const front = page('document-page-1', 'id-card-page', '民籍身份证正面', `
       <div class="id-card-frame" aria-hidden="true"></div>
       <div class="id-card-content">
-        <header class="id-card-head">${logo()}<div class="id-head-copy"><small>GENYUU EMPIRE · CIVIL REGISTER</small><h2>玄幽帝国民籍身份证</h2><span class="english-title">IDENTITY CARD</span></div></header>
-        <div class="id-card-body"><div class="id-fields">${commonFields(data)}</div><div class="id-photo-seal-stack"><div class="id-photo-frame">${portraitMarkup(photoUrl,'id-portrait-image')}</div><div class="id-seal-panel">${seal()}<span>玄幽帝国</span><span>神魔同辉</span></div></div></div>
-        <footer class="id-card-footer"><strong>${escapeHtml(serial)}</strong><span>玄幽帝国民籍与出入境署</span><span>天统七年</span></footer>
+        <header class="id-card-head">${logo()}<div class="id-head-copy"><h2>玄幽帝国国民身份证</h2><span class="english-title">GENYUU ID CARD</span></div></header>
+        <div class="id-card-body"><div class="id-photo-frame">${portraitMarkup(photoUrl,'id-portrait-image')}</div><div class="id-fields">
+          ${identityCardField('姓名', text(data, 'name'))}${identityCardField('性别', text(data, 'gender', '不载明'))}
+          ${identityCardField('生日', identityCardDate(text(data, 'birthDate', '')), 'wide')}
+          ${identityCardField('住址', text(data, 'region'), 'wide')}
+          ${identityCardField('出生地', text(data, 'birthPlace'), 'wide')}
+          ${identityCardField('国民身份证号', identityNumber(serial), 'wide id-number')}
+        </div></div>
       </div>`);
     const back = page('document-page-2', 'id-card-page id-card-back', '民籍身份证背面', `
-      <div class="id-card-frame" aria-hidden="true"></div><div class="back-ornament" aria-hidden="true"></div>
-      ${seal('back-seal')}
-      <div class="back-copy"><h2>民籍登记机关</h2><p>本卡记载持有人在玄幽帝国民籍与居所名册中的身份。</p><p>持有人：${escapeHtml(text(data, 'name'))}　所居地区：${escapeHtml(text(data, 'region'))}</p><div class="back-meta"><span>签发机关：玄幽帝国民籍与出入境署</span><span>天统七年 · ${escapeHtml(serial)}</span></div></div>`);
+      <div class="id-card-frame" aria-hidden="true"></div>
+      <div class="id-card-back-content">
+        <div class="id-card-back-mark"><svg class="id-back-ring-type" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="id-back-ring-path" d="M 38,150 A 112,112 0 1,1 262,150 A 112,112 0 1,1 38,150"/></defs><text><textPath href="#id-back-ring-path" startOffset="0%">神魔同辉 · 玄幽永存 · 神魔同辉 · 玄幽永存 · </textPath></text></svg><img class="id-back-emblem" src="assets/logo-white.svg" alt=""></div>
+        <div class="id-card-back-copy"><h2>玄幽帝国</h2><span class="id-back-english">Genyuu Empire</span><p>签发日期：天统六年（西历2026年）6月8日</p><p>签发单位：玄幽帝国户部</p></div>
+      </div>`);
     return [{title:'身份证 · 正面', html:front}, {title:'身份证 · 背面', html:back}];
   }
 
   function passportCover() {
     return page('document-page-1', 'passport-page passport-cover', '护照封面', `
-      <div class="cover-clouds" aria-hidden="true"></div><div class="cover-content"><span class="cover-kicker">GENYUU EMPIRE</span>
-        <div class="cover-emblem"><img src="assets/logo-white.svg" alt="民籍与出入境署徽记"></div>
-        <h2 class="cover-title-cn">玄幽帝国</h2><div class="cover-title-en">PASSPORT</div><div class="cover-subtitle">护照 · 旅行文牒</div>
-        <div class="cover-bottom">神魔同辉 · 玄幽永存</div>
+      <div class="cover-content">
+        <h2 class="cover-title-cn">玄幽帝国</h2><div class="cover-title-en">Genyuu Empire</div>
+        <div class="cover-emblem"><img src="assets/logo-white.svg" alt="玄幽帝国徽记"></div>
+        <div class="cover-passport-title"><strong>PASSPORT</strong><span>护照</span></div>
       </div>`);
+  }
+  function passportBackCover() {
+    return page('document-page-5', 'passport-page passport-back-cover', '护照封底', `
+      <div class="passport-back-content"><img class="passport-back-emblem" src="assets/logo-white.svg" alt="玄幽帝国徽记"><h2>玄幽帝国</h2><span>Genyuu Empire</span></div>`);
   }
   function passportData(data, serial, photoUrl) {
     const fields = [
@@ -149,7 +172,8 @@
       {title:'护照 · 封面', html:passportCover()},
       {title:'护照 · 个人资料页', html:passportData(data, serial, photoUrl)},
       {title:'签注景观页 · 玄都', html:visaPage(data, serial, 'assets/visa-xuandu-lotus-lake.webp', '旅行签注', '玄都 · 云水城', 1)},
-      {title:'签注景观页 · 云岭', html:visaPage(data, serial, 'assets/visa-yunling-pass.webp', '旅行签注', '云岭 · 雪关', 2)}
+      {title:'签注景观页 · 云岭', html:visaPage(data, serial, 'assets/visa-yunling-pass.webp', '旅行签注', '云岭 · 雪关', 2)},
+      {title:'护照 · 封底', html:passportBackCover()}
     ];
     if (type === 'visa') return visaStandalone(data, serial);
     if (type === 'residence') return residencePages(data, serial);
@@ -187,7 +211,22 @@
   function pagePanel(item, index) {
     const pageId = `document-page-${index + 1}`;
     const pageHtml = item.html.replace(/id="document-page-\d+"/, `id="${pageId}"`);
-    return `<section class="export-page-panel"><div class="export-page-heading"><span>${index + 1}</span><strong>${escapeHtml(item.title)}</strong></div><div class="page-preview">${pageHtml}</div><div class="page-actions"><button class="primary" type="button" data-action="download" data-target-id="${pageId}" data-file-page="${index + 1}">下载本页 PNG</button></div><p class="download-status" aria-live="polite"></p></section>`;
+    const sheetClass = item.html.includes('id-card-page') ? 'identity-card-sheet' : item.html.includes('passport-page') ? 'passport-sheet' : '';
+    const pagination = `break-after:auto!important;page-break-after:auto!important;${index ? 'break-before:page!important;page-break-before:always!important;' : ''}`;
+    return `<section class="export-page-panel ${sheetClass}" style="${pagination}"><div class="export-page-heading"><span>${index + 1}</span><strong>${escapeHtml(item.title)}</strong></div><div class="page-preview">${pageHtml}</div><div class="page-actions"><button class="primary" type="button" data-action="download" data-target-id="${pageId}" data-file-page="${index + 1}">下载本页 PNG</button></div><p class="download-status" aria-live="polite"></p></section>`;
+  }
+  function setPrintPaperSize(type) {
+    let style = document.getElementById('document-print-paper-size');
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'document-print-paper-size';
+      document.head.append(style);
+    }
+    const size = type === 'identity' ? '242.88pt 153pt' : type === 'passport' ? '249.75pt 354pt' : '';
+    const width = type === 'identity' ? '85.68mm' : type === 'passport' ? '88mm' : '';
+    const height = type === 'identity' ? '53.9mm' : type === 'passport' ? '124.8mm' : '';
+    const artboard = type === 'identity' ? '.credential-page.id-card-page' : '.credential-page.passport-page';
+    style.textContent = size ? `@page{size:${size};margin:0}@media print{#application-form>.preview-column{width:${width}!important;max-width:${width}!important}#issue-result{width:${width}!important}${artboard}{height:${height}!important}}` : '';
   }
   function clearOutput() {
     releasePortrait();
@@ -257,6 +296,7 @@
       const documentTypeInfo = docs[type] || docs.identity;
       const allowed = eligibleTypes[String(data.get('status') || '')] || [];
       if (!allowed.includes(type)) throw new Error('所选身份不适用该文书，请重新选择身份或文书类型。');
+      setPrintPaperSize(type);
       const photoUrl = ['identity','passport'].includes(type) ? createPortrait(data.get('photo')) : (releasePortrait(), null);
       const serial = secureSerial();
       const pages = buildPages(type, data, serial, photoUrl);
